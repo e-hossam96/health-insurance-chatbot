@@ -48,9 +48,12 @@ IngestResult: `chunk_count`, `table_chunks`, `timings` (parse, chunk, embed, ups
 
 Router plus specialists, with handoff (I1 to I4).
 
+**One router call picks the single agent that answers the turn.**
+
 ```mermaid
-flowchart TD
-    message(["user message"])
+%%{init: {"flowchart": {"curve": "step"}, "themeVariables": {"fontFamily": "IBM Plex Sans, system-ui, sans-serif"}}}%%
+flowchart LR
+    message["<b>member</b><br/>user message"]
     classify{{"<b>classify</b><br/>router model, structured output,<br/>intent code + language code"}}
     scheduling["<b>scheduling</b><br/>tool loop"]
     complaints["<b>complaints</b><br/>tool loop"]
@@ -63,11 +66,14 @@ flowchart TD
     classify -- "qa.kb" --> knowledge
     classify -- "other" --> responder
 
-    classDef box fill:#FCFBF8,stroke:#8A8C90,color:#15171A
-    classDef key fill:#B5380A,stroke:#B5380A,color:#FFFFFF
+    classDef service fill:#FCFBF8,stroke:#8A8C90,stroke-width:1px,color:#15171A
+    classDef store fill:#EBE8E1,stroke:#8A8C90,stroke-width:1px,color:#15171A
+    classDef external fill:#F5F3EE,stroke:#8A8C90,stroke-width:1px,stroke-dasharray:4 3,color:#15171A
+    classDef focus fill:#FCFBF8,stroke:#B5380A,stroke-width:2px,color:#15171A
 
-    class message,scheduling,complaints,knowledge,responder box
-    class classify key
+    class scheduling,complaints,knowledge,responder service
+    class message external
+    class classify focus
 
     linkStyle default stroke:#8A8C90,stroke-width:1.5px
 ```

@@ -82,11 +82,7 @@
   --accent-soft: light-dark(#f7e1d5, #3a1f14);
   --data: light-dark(#0e5e5a, #5cc2b8);
   --data-soft: light-dark(#d8ece9, #13312e);
-  --danger: light-dark(#b5380a, #ff7442);
-  --danger-hover: light-dark(#a93409, #f06d3e);
-  --danger-on: light-dark(#ffffff, #111214);
-  --danger-bg: light-dark(#f7e1d5, #3a1f14);
-  --danger-text: light-dark(#b5380a, #ff7442);
+  --danger: light-dark(#a3221b, #f07067);
   --success-bg: light-dark(#d8ece9, #13312e);
   --success-text: light-dark(#0e5e5a, #5cc2b8);
   --tag-bg: light-dark(#ebe8e1, #0b0c0d);
@@ -121,9 +117,7 @@
   --color-accent-hover: var(--accent-hover);
   --color-on-accent: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
-  --color-danger: var(--danger-text);
-  --color-danger-soft: var(--danger-bg);
-  --color-danger-fg: var(--danger-text);
+  --color-danger: var(--danger);
   --color-success-soft: var(--success-bg);
   --color-success-fg: var(--success-text);
   --color-data: var(--data);
@@ -224,14 +218,14 @@
   }
 
   .btn-danger {
-    background: var(--danger);
-    border-color: var(--danger);
-    color: var(--danger-on);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
   }
 
   .btn-danger:not(:disabled):hover {
-    background: var(--danger-hover);
-    border-color: var(--danger-hover);
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
   }
 
   .btn-sm {
@@ -256,12 +250,12 @@
   .btn-danger-ghost:not(:disabled):hover {
     background: transparent;
     border-color: transparent;
-    color: var(--danger-text);
+    color: var(--link);
   }
 
   .btn-danger-ghost:not(:disabled):hover {
-    background: var(--danger-bg);
-    color: var(--danger-text);
+    background: var(--surface);
+    color: var(--link);
   }
 
   .row-actions {
@@ -294,7 +288,7 @@
   }
 
   .link-btn.danger {
-    color: var(--danger-text);
+    color: var(--link);
   }
 
   .link-btn.quiet {
@@ -401,8 +395,31 @@
   }
 
   .badge.danger {
-    background: var(--danger);
-    color: var(--danger-on);
+    background: transparent;
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .error-text {
+    color: var(--danger);
+  }
+
+  .alert.error::before,
+  .badge.danger::before,
+  .error-text::before {
+    content: '';
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.15em;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v4M12 16h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .alert.error::before,
+  .error-text::before {
+    margin-inline-end: 6px;
   }
 
   .segmented {
@@ -452,8 +469,8 @@
   }
 
   .alert.error {
-    background: var(--danger-bg);
-    color: var(--danger-text);
+    background: var(--card);
+    color: var(--danger);
   }
 
   .alert.success {

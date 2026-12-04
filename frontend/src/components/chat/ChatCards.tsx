@@ -111,7 +111,7 @@ function FailureLine({ text, actionLabel, disabled, onAction, testId }: {
 }): ReactNode {
   return (
     <div className="mt-3" data-testid={testId}>
-      <span className="text-xs text-danger">{text}</span>
+      <span className="error-text text-xs">{text}</span>
       {actionLabel && onAction && (
         <button type="button" onClick={onAction} disabled={disabled} className={LINK_BUTTON} data-testid="card-retry-btn">
           {actionLabel}
@@ -139,7 +139,7 @@ function DoctorCard({ item, language, status, disabled, onBook, onShowOther }: {
       {status === 'done' && <Badge text={text.booked} tone="green" testId="booked-badge" />}
       {status === 'slot_taken' && (
         <div className="mt-3" data-testid="slot-taken">
-          <span className="text-xs text-danger">{text.slotTaken}</span>
+          <span className="error-text text-xs">{text.slotTaken}</span>
           <button type="button" onClick={onShowOther} disabled={disabled} className={LINK_BUTTON} data-testid="show-other-btn">
             {text.showOther}
           </button>

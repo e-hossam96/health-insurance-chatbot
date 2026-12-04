@@ -45,11 +45,9 @@ const TEXT_PAIRS: [string, string][] = [
   ['data', 'bg'],
   ['data', 'card'],
   ['data', 'surface'],
-  ['danger-text', 'card'],
-  ['danger-text', 'surface'],
-  ['danger-on', 'danger'],
-  ['danger-on', 'danger-hover'],
-  ['danger-text', 'danger-bg'],
+  ['danger', 'bg'],
+  ['danger', 'card'],
+  ['danger', 'surface'],
   ['success-text', 'success-bg'],
 ];
 

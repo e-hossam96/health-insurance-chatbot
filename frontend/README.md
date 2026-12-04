@@ -13,25 +13,30 @@ Every screen and its states are described in [`docs/spec/wireframes.md`](../docs
 
 ## How the chat works
 
+**The model only streams text and cards; every write is a normal endpoint called by a card click.**
+
 ```mermaid
+%%{init: {"flowchart": {"curve": "step"}, "themeVariables": {"fontFamily": "IBM Plex Sans, system-ui, sans-serif"}}}%%
 flowchart LR
-    page["ChatPage"]
-    stream["api/chat.ts<br/>streamChat()"]
-    backend(["backend<br/>POST /me/chat"])
-    text["MarkdownContent<br/>streamed answer"]
-    cards["ChatCards<br/>doctors, visits"]
-    write(["backend<br/>POST /me/visits ..."])
+    page["<b>ChatPage</b>"]
+    stream["<b>api/chat.ts</b><br/>streamChat()"]
+    backend["<b>backend</b><br/>POST /me/chat"]
+    text["<b>MarkdownContent</b><br/>streamed answer"]
+    cards["<b>ChatCards</b><br/>doctors, visits"]
+    write["<b>backend</b><br/>POST /me/visits ..."]
 
-    page -- "message" --> stream
-    stream -- "fetch + SSE parser" --> backend
-    backend -. "token events" .-> text
-    backend -. "cards event" .-> cards
-    cards -- "click Book / Cancel / File" --> write
+    page -- "01 message" --> stream
+    stream -- "02 fetch + SSE parser" --> backend
+    backend -. "03 token events" .-> text
+    backend -. "03 cards event" .-> cards
+    cards -- "04 click Book / Cancel / File" --> write
 
-    classDef box fill:#FCFBF8,stroke:#8A8C90,color:#15171A
-    classDef key fill:#B5380A,stroke:#B5380A,color:#FFFFFF
-    class page,text,cards,backend,write box
-    class stream key
+    classDef service fill:#FCFBF8,stroke:#8A8C90,stroke-width:1px,color:#15171A
+    classDef store fill:#EBE8E1,stroke:#8A8C90,stroke-width:1px,color:#15171A
+    classDef external fill:#F5F3EE,stroke:#8A8C90,stroke-width:1px,stroke-dasharray:4 3,color:#15171A
+    classDef focus fill:#FCFBF8,stroke:#B5380A,stroke-width:2px,color:#15171A
+    class page,stream,text,backend,write service
+    class cards focus
     linkStyle default stroke:#8A8C90,stroke-width:1.5px
 ```
 

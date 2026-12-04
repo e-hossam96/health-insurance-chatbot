@@ -256,7 +256,7 @@ function KbRow({ doc, expanded, onToggleError, onReindex, onDelete }: {
       </tr>
       {expanded && doc.error_message && (
         <tr>
-          <td colSpan={7} className="bg-danger-soft text-xs text-danger-fg" data-testid="kb-error-message">
+          <td colSpan={7} className="error-text bg-surface text-xs" data-testid="kb-error-message">
             {doc.error_message}
           </td>
         </tr>

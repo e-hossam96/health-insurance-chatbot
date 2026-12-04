@@ -35,14 +35,19 @@ def test_the_theme_uses_the_brand_palette_for_light_and_dark() -> None:
     assert "--color-accent: var(--accent);" in css
 
 
-def test_the_brand_has_one_accent_and_no_other_hue() -> None:
+def test_the_ui_uses_only_brand_colours_with_red_reserved_for_errors() -> None:
     css = (FRONTEND / "src" / "index.css").read_text(encoding="utf-8").lower()
     brand = {
         "#f5f3ee", "#111214", "#fcfbf8", "#1a1b1e", "#ebe8e1", "#0b0c0d", "#d9d5cc", "#2e3034",
         "#8a8c90", "#6b6e73", "#15171a", "#edebe6", "#585b61", "#a2a39f", "#b5380a", "#ff7442",
         "#a93409", "#f06d3e", "#f7e1d5", "#3a1f14", "#ffffff", "#0e5e5a", "#5cc2b8", "#d8ece9", "#13312e",
+        "#a3221b", "#f07067",
     }
     assert set(re.findall(r"#[0-9a-f]{6}\b", css)) <= brand
+    assert "--danger: light-dark(#a3221b, #f07067);" in css
+    danger_selectors = re.findall(r"([^{}]+)\{[^}]*var\(--danger\)[^}]*\}", css)
+    assert danger_selectors and not any(".btn" in selector for selector in danger_selectors)
+    assert re.search(r"\.alert\.error::before,\s*\.badge\.danger::before,\s*\.error-text::before\s*\{[^}]*mask:", css)
 
 
 def test_the_type_is_ibm_plex_sans_and_jetbrains_mono_served_from_the_app() -> None:
@@ -108,18 +113,26 @@ def test_the_page_carries_link_preview_tags_with_absolute_urls_to_existing_image
         assert (FRONTEND / "public" / name).stat().st_size > 0
 
 
-def test_grafana_panels_with_fixed_series_use_the_brand_chart_order() -> None:
-    chart_order = ["#FF7442", "#5CC2B8", "#A2A39F", "#6B6E73"]
-    dashboards = (FRONTEND.parent / "observability" / "grafana" / "dashboards").glob("*.json")
-    checked = 0
-    for path in dashboards:
-        for panel in json.loads(path.read_text(encoding="utf-8"))["panels"]:
-            overrides = panel["fieldConfig"].get("overrides", [])
-            if panel["type"] == "timeseries" and overrides:
-                colors = [o["properties"][0]["value"]["fixedColor"] for o in overrides]
-                assert colors == chart_order[: len(colors)]
-                checked += 1
-            if panel["type"] == "stat":
-                assert "#5CC2B8" in json.dumps(panel["fieldConfig"]["defaults"])
-                checked += 1
-    assert checked >= 10
+def test_grafana_series_colours_follow_the_entity_and_status_uses_data_and_danger() -> None:
+    chart_order = ["#F2652F", "#1FA88F", "#C99318", "#6F8BE6", "#D0669F", "#86AD45"]
+    data, danger = "#5CC2B8", "#F07067"
+    panels = {
+        panel["title"]: panel
+        for path in (FRONTEND.parent / "observability" / "grafana" / "dashboards").glob("*.json")
+        for panel in json.loads(path.read_text(encoding="utf-8"))["panels"]
+    }
+
+    def colours(title: str) -> dict[str, str]:
+        overrides = panels[title]["fieldConfig"]["overrides"]
+        return {o["matcher"]["options"]: o["properties"][0]["value"]["fixedColor"] for o in overrides}
+
+    assert list(colours("Time to first token").values()) == chart_order[:2]
+    assert list(colours("Stage duration p95").values()) == chart_order
+    assert list(colours("Turns by agent").values())[:4] == chart_order[:4]
+    for title in ("Turns by outcome", "Ingestion outcomes", "Bookings by outcome", "Cancellations by outcome", "Complaints by outcome"):
+        assert colours(title)["ok"] == data
+        assert danger in (colours(title).get("error"), colours(title).get("failed"))
+    for title in ("Postgres up", "Qdrant up"):
+        steps = panels[title]["fieldConfig"]["defaults"]["thresholds"]["steps"]
+        assert [step["color"] for step in steps] == [danger, data]
+    assert "Card actions by outcome" not in panels
