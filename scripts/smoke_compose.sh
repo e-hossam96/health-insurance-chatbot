@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-COMPOSE=(docker compose -f docker-compose.yml -f docker-compose.stack-test.yml)
+COMPOSE=(docker compose -f compose.yml -f compose.stack-test.yml)
 PYTHON="$(command -v python3 || command -v python)"
 export GRAFANA_ADMIN_PASSWORD="${GRAFANA_ADMIN_PASSWORD:-smoke-$(date +%s)}"
 

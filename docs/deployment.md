@@ -34,19 +34,19 @@ Fill in `.env`:
 ## 4. Start
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+docker compose -f compose.yml -f compose.prod.yml up -d --build
 ```
 
 On its first start Caddy asks Let's Encrypt for the certificate of `DOMAIN` (DNS must already point at the VM and ports 80 and 443 must be open), keeps it in the `caddy_data` volume and renews it on its own. Plain HTTP redirects to HTTPS, responses carry HSTS, and HTTP/3 is served on 443/udp. Watch the first issue with `docker logs -f health-chatbot-caddy`.
 
 Caddy is the only published service. It reaches the frontend nginx on the `edge` network from the fixed address 172.31.250.250, the one address nginx trusts for `X-Forwarded-For` (rate limits per client, F15). Postgres and Qdrant sit on the `data` network, which has no route to the internet in production.
 
-**Moving from the certbot setup.** Networks changed, so recreate the stack once: `docker compose -f docker-compose.yml -f docker-compose.prod.yml down` (without `-v`, which would delete the data), then the `up -d --build` command above. The old `certbot_conf` and `certbot_www` volumes are no longer used; remove them with `docker volume rm` when the new certificate works.
+**Moving from the certbot setup.** Networks changed, so recreate the stack once: `docker compose -f compose.yml -f compose.prod.yml down` (without `-v`, which would delete the data), then the `up -d --build` command above. The old `certbot_conf` and `certbot_www` volumes are no longer used; remove them with `docker volume rm` when the new certificate works.
 
 ## 5. First admin, demo data and documents
 
 ```bash
-P="docker compose -f docker-compose.yml -f docker-compose.prod.yml"
+P="docker compose -f compose.yml -f compose.prod.yml"
 $P exec backend python scripts/create_admin.py --username admin1 --password <password> --name "Admin One" --location Cairo
 $P exec backend python scripts/seed.py
 ```
