@@ -40,23 +40,22 @@ const TEXT_PAIRS: [string, string][] = [
   ['text', 'accent-soft'],
   ['accent-text', 'accent'],
   ['accent-text', 'accent-hover'],
+  ['link', 'accent-soft'],
   ['tag-text', 'tag-bg'],
-  ['sand-text', 'sand'],
-  ['rust-text', 'rust'],
+  ['data', 'bg'],
+  ['data', 'card'],
+  ['data', 'surface'],
   ['danger-text', 'card'],
   ['danger-text', 'surface'],
   ['danger-on', 'danger'],
   ['danger-on', 'danger-hover'],
   ['danger-text', 'danger-bg'],
   ['success-text', 'success-bg'],
-  ['warn-text', 'warn-bg'],
-  ['info-text', 'info-bg'],
 ];
 
 const UI_PAIRS: [string, string][] = [
   ['border-strong', 'card'],
   ['border-strong', 'bg'],
-  ['border-strong', 'surface'],
   ['accent', 'card'],
   ['accent', 'bg'],
   ['accent', 'surface'],
@@ -77,6 +76,10 @@ describe.each(['light', 'dark'] as const)('%s theme', scheme => {
 
   it.each(UI_PAIRS)('%s control edge on %s stands out at 3:1', (outline, background) => {
     expect(contrastRatio(tokens[outline], tokens[background])).toBeGreaterThanOrEqual(3);
+  });
+
+  it('puts inputs on raised paper, where their outline reads at 3:1', () => {
+    expect(css).toMatch(/\.input \{[^}]*background: var\(--card\);/);
   });
 
   it('keeps divider lines soft against the card', () => {

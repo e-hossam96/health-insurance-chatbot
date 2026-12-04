@@ -29,7 +29,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5CC2B8"
+          }
         },
         "overrides": []
       },
@@ -62,7 +66,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5CC2B8"
+          }
         },
         "overrides": []
       },
@@ -95,7 +103,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5CC2B8"
+          }
         },
         "overrides": []
       },
@@ -128,7 +140,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5CC2B8"
+          }
         },
         "overrides": []
       },
@@ -161,7 +177,11 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5CC2B8"
+          }
         },
         "overrides": []
       },

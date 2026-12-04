@@ -28,13 +28,11 @@ flowchart LR
     backend -. "cards event" .-> cards
     cards -- "click Book / Cancel / File" --> write
 
-    classDef ui fill:#2563eb,stroke:#93c5fd,color:#ffffff
-    classDef client fill:#7c3aed,stroke:#c4b5fd,color:#ffffff
-    classDef server fill:#0f766e,stroke:#5eead4,color:#ffffff
-    class page,text,cards ui
-    class stream client
-    class backend,write server
-    linkStyle default stroke:#64748b,stroke-width:1.5px
+    classDef box fill:#FCFBF8,stroke:#8A8C90,color:#15171A
+    classDef key fill:#B5380A,stroke:#B5380A,color:#FFFFFF
+    class page,text,cards,backend,write box
+    class stream key
+    linkStyle default stroke:#8A8C90,stroke-width:1.5px
 ```
 
 The same flow in words:

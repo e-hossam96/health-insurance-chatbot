@@ -74,7 +74,7 @@ describe('AdminComplaintsPage', () => {
     const items = await screen.findAllByTestId('complaint-item');
     expect(items).toHaveLength(3);
     expect(items[0]).toHaveTextContent('#1 Omar K.');
-    expect(items[0]).toHaveTextContent('13 Nov - 1 reply');
+    expect(items[0]).toHaveTextContent('13 Nov · 1 reply');
     expect(items[1]).toHaveTextContent('2 replies');
     expect(items[2]).toHaveTextContent('no reply');
     expect(screen.getAllByTestId('complaint-status-badge')).toHaveLength(3);

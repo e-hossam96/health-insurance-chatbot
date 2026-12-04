@@ -51,7 +51,7 @@ export function LoginPage(): ReactNode {
     <AuthLayout>
       <form onSubmit={handleSubmit} className="card w-full max-w-sm p-8">
         <div className="mb-4 flex justify-center">
-          <Logo size={40} />
+          <Logo size={26} />
         </div>
         <h1 className="mb-6 text-center text-lg font-semibold">Log in</h1>
         {error && <p className="alert error mb-4" role="alert">{error}</p>}

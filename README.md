@@ -114,21 +114,17 @@ flowchart TB
     prometheus -.-> exporter
     grafana -.-> prometheus
 
-    classDef client fill:#475569,stroke:#94a3b8,color:#ffffff
-    classDef app fill:#2563eb,stroke:#93c5fd,color:#ffffff
-    classDef store fill:#0f766e,stroke:#5eead4,color:#ffffff
-    classDef observe fill:#7c3aed,stroke:#c4b5fd,color:#ffffff
-    classDef external fill:#b45309,stroke:#fcd34d,color:#ffffff
+    classDef box fill:#FCFBF8,stroke:#8A8C90,color:#15171A
+    classDef key fill:#B5380A,stroke:#B5380A,color:#FFFFFF
+    classDef store fill:#D8ECE9,stroke:#0E5E5A,color:#15171A
 
-    class browser client
-    class frontend,routes,ingestion,chatbot_ai app
+    class browser,caddy,frontend,routes,ingestion,exporter,prometheus,grafana,models box
+    class chatbot_ai key
     class postgres,qdrant store
-    class exporter,prometheus,grafana observe
-    class models external
 
-    style compose fill:transparent,stroke:#64748b,stroke-width:1px,stroke-dasharray:5 4,color:#64748b
-    style backend fill:transparent,stroke:#3b82f6,stroke-width:1.5px,color:#3b82f6
-    linkStyle default stroke:#64748b,stroke-width:1.5px
+    style compose fill:transparent,stroke:#8A8C90,stroke-width:1px,stroke-dasharray:5 4,color:#8A8C90
+    style backend fill:transparent,stroke:#8A8C90,stroke-width:1.5px,color:#8A8C90
+    linkStyle default stroke:#8A8C90,stroke-width:1.5px
 ```
 
 How to read the diagram: a request goes from the browser through Caddy (production only) to the frontend's nginx, which forwards `/api` calls to the backend. The backend talks to Postgres directly. Its `chatbot_ai` package talks to Qdrant and to the model APIs. The dotted lines are monitoring: Prometheus scrapes the backend and the exporter, and Grafana reads from Prometheus.

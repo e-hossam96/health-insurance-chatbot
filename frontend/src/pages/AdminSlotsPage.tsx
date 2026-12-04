@@ -223,8 +223,8 @@ export function AdminSlotsPage(): ReactNode {
                         return (
                           <td key={h} className="text-center!">
                             {slot.visit_id === null
-                              ? <span className="badge warn">booked</span>
-                              : <Link to={`/admin/visits?visit=${slot.visit_id}`} className="badge warn" title="Open the visit" data-testid="booked-slot-link">booked</Link>}
+                              ? <span className="badge">booked</span>
+                              : <Link to={`/admin/visits?visit=${slot.visit_id}`} className="badge" title="Open the visit" data-testid="booked-slot-link">booked</Link>}
                           </td>
                         );
                       }
@@ -235,7 +235,7 @@ export function AdminSlotsPage(): ReactNode {
                         <td key={h} className="text-center!">
                           <span className="badge success pr-1">
                             free
-                            <button type="button" className="grid h-4 w-4 place-items-center rounded-full leading-none hover:bg-danger-soft hover:text-danger" onClick={() => void handleDeleteSlot(slot.id)} title="Remove" aria-label="Remove slot">×</button>
+                            <button type="button" className="grid h-4 w-4 place-items-center rounded-sm leading-none hover:bg-danger-soft hover:text-danger" onClick={() => void handleDeleteSlot(slot.id)} title="Remove" aria-label="Remove slot">×</button>
                           </span>
                         </td>
                       );

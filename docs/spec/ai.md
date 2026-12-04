@@ -63,19 +63,13 @@ flowchart TD
     classify -- "qa.kb" --> knowledge
     classify -- "other" --> responder
 
-    classDef input fill:#475569,stroke:#94a3b8,color:#ffffff
-    classDef router fill:#7c3aed,stroke:#c4b5fd,color:#ffffff
-    classDef toolAgent fill:#2563eb,stroke:#93c5fd,color:#ffffff
-    classDef ragAgent fill:#0f766e,stroke:#5eead4,color:#ffffff
-    classDef plainAgent fill:#b45309,stroke:#fcd34d,color:#ffffff
+    classDef box fill:#FCFBF8,stroke:#8A8C90,color:#15171A
+    classDef key fill:#B5380A,stroke:#B5380A,color:#FFFFFF
 
-    class message input
-    class classify router
-    class scheduling,complaints toolAgent
-    class knowledge ragAgent
-    class responder plainAgent
+    class message,scheduling,complaints,knowledge,responder box
+    class classify key
 
-    linkStyle default stroke:#64748b,stroke-width:1.5px
+    linkStyle default stroke:#8A8C90,stroke-width:1.5px
 ```
 
 - The classifier sees the last 6 history rows (trimmed to start at a user row, I1). The 6 are counted over all stored rows, tool rows included; tool rows and tool-call-only assistant rows are then left out of the router request, which carries only the conversation text, and its prompt says a short follow-up ("yes, the second one") continues the current task. Its result picks the agent every turn (I1). When `needs_label` is true the same result is also stored as the sidebar label (F6). The same call also returns a language code (ar, en, other) for the latest message; a message with no language of its own ("ok", a date) takes the language of the earlier member messages. The two labels are parsed separately, so a bad language keeps a good intent and the reverse; an unusable language falls back to a script check (Arabic letters -> ar, else en). The language goes to the agent in `AgentContext.language` (F17).

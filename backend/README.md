@@ -15,6 +15,7 @@ The contracts are in [`docs/spec/api.md`](../docs/spec/api.md) and the schema is
 ## How a chat turn works
 
 ```mermaid
+%%{init: {"themeVariables": {"actorBkg": "#FCFBF8", "actorBorder": "#8A8C90", "actorTextColor": "#15171A", "actorLineColor": "#8A8C90", "signalColor": "#8A8C90", "signalTextColor": "#8A8C90", "sequenceNumberColor": "#FFFFFF"}}}%%
 sequenceDiagram
     autonumber
     participant UI as frontend

@@ -76,7 +76,7 @@ export function VisitsDrawer({ open, onClose }: { open: boolean; onClose: () => 
   return (
     <div className="fixed inset-0 z-50 flex">
       <div className="flex-1 bg-overlay backdrop-blur-[2px]" onClick={onClose} />
-      <div className="w-96 max-w-full overflow-y-auto border-l border-line bg-card shadow-raised" data-testid="visits-drawer">
+      <div className="w-96 max-w-full overflow-y-auto border-l border-line bg-card shadow-overlay" data-testid="visits-drawer">
         <div className="p-5">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-lg font-semibold">My visits & complaints</h2>
@@ -112,7 +112,7 @@ export function VisitsDrawer({ open, onClose }: { open: boolean; onClose: () => 
                     <div>
                       <p className="text-sm font-semibold">{v.doctor_name}</p>
                       <p className="text-xs text-muted">{v.specialty} · {v.clinic} · {v.location}</p>
-                      <p className="mt-1 text-xs font-medium text-fg">{formatUtc(v.start_at)}</p>
+                      <p className="mt-1 font-mono text-xs font-medium text-fg">{formatUtc(v.start_at)}</p>
                     </div>
                     {statusBadge(v.status)}
                   </div>
@@ -146,7 +146,7 @@ export function VisitsDrawer({ open, onClose }: { open: boolean; onClose: () => 
                   <p className="mb-1 text-xs text-muted" data-testid="complaint-filed">Filed {formatUtcDay(c.created_at)}</p>
                   <p className="text-sm">{c.description}</p>
                   {c.replies.length > 0 ? (
-                    <div className="mt-3 border-l-2 border-accent-soft pl-3">
+                    <div className="mt-3 border-l-2 border-line pl-3">
                       {c.replies.map((r) => (
                         <p key={r.id} className="mb-1 text-xs text-muted" data-testid="complaint-reply">
                           <span className="font-semibold text-fg">Reply ({formatUtc(r.created_at)}, Support team):</span> {r.body}

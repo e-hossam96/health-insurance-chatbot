@@ -27,13 +27,11 @@ flowchart LR
     router --> rag --> events
     router --> plain --> events
 
-    classDef io fill:#475569,stroke:#94a3b8,color:#ffffff
-    classDef step fill:#7c3aed,stroke:#c4b5fd,color:#ffffff
-    classDef agent fill:#2563eb,stroke:#93c5fd,color:#ffffff
-    class request,events io
-    class router step
-    class tools,rag,plain agent
-    linkStyle default stroke:#64748b,stroke-width:1.5px
+    classDef box fill:#FCFBF8,stroke:#8A8C90,color:#15171A
+    classDef key fill:#B5380A,stroke:#B5380A,color:#FFFFFF
+    class request,events,tools,rag,plain box
+    class router key
+    linkStyle default stroke:#8A8C90,stroke-width:1.5px
 ```
 
 The same flow in words:
