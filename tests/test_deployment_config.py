@@ -6,7 +6,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-COMPOSE = yaml.safe_load((ROOT / "docker-compose.yml").read_text(encoding="utf-8"))
+COMPOSE = yaml.safe_load((ROOT / "compose.yml").read_text(encoding="utf-8"))
 SERVICES: dict[str, dict[str, object]] = COMPOSE["services"]
 
 
@@ -84,7 +84,7 @@ def _reset(loader: yaml.SafeLoader, node: yaml.Node) -> list[object]:
 
 _ComposeLoader.add_constructor("!reset", _reset)
 PROD = yaml.load(
-    (ROOT / "docker-compose.prod.yml").read_text(encoding="utf-8"),
+    (ROOT / "compose.prod.yml").read_text(encoding="utf-8"),
     Loader=_ComposeLoader,
 )
 CADDYFILE = (ROOT / "Caddyfile").read_text(encoding="utf-8")
@@ -127,7 +127,7 @@ def test_H6_each_service_joins_only_the_networks_it_needs() -> None:
         "Postgres and Qdrant have no route out in production"
     )
     stack_test = yaml.safe_load(
-        (ROOT / "docker-compose.stack-test.yml").read_text(encoding="utf-8")
+        (ROOT / "compose.stack-test.yml").read_text(encoding="utf-8")
     )
     assert _networks_of(stack_test["services"]["fakeai"]) == {"egress"}
 
@@ -223,7 +223,7 @@ def test_databases_are_local_only_in_development_and_need_a_real_password_in_pro
         assert services[service]["environment"][variable].startswith(
             "${POSTGRES_PASSWORD:?"
         ), f"{service} must refuse to start without a real password"
-    assert "chatbot:chatbot@" not in (ROOT / "docker-compose.prod.yml").read_text(
+    assert "chatbot:chatbot@" not in (ROOT / "compose.prod.yml").read_text(
         encoding="utf-8"
     )
 

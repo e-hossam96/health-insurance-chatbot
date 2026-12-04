@@ -172,7 +172,7 @@ Four ideas explain most of the design:
 
 ## Services
 
-All services are defined in [`docker-compose.yml`](docker-compose.yml). There is no Redis and no model container: models are called over the network.
+All services are defined in [`compose.yml`](compose.yml). There is no Redis and no model container: models are called over the network.
 
 ### What runs
 
@@ -230,9 +230,9 @@ The result: the frontend cannot reach the databases or the dashboards.
 
 | File | Use |
 | --- | --- |
-| `docker-compose.yml` | the base stack, for both local and production |
-| `docker-compose.prod.yml` | production overlay (see below) |
-| `docker-compose.stack-test.yml` | test overlay: adds a fake OpenAI-compatible server, so the stack runs without real models |
+| `compose.yml` | the base stack, for both local and production |
+| `compose.prod.yml` | production overlay (see below) |
+| `compose.stack-test.yml` | test overlay: adds a fake OpenAI-compatible server, so the stack runs without real models |
 
 The production overlay:
 
@@ -263,7 +263,7 @@ The production overlay:
 │   ├── deployment.md        production guide
 │   ├── demo.md              ten-minute demo script
 │   └── progress.md          build log and decisions
-├── docker-compose*.yml
+├── compose*.yml
 ├── Makefile
 └── pyproject.toml / uv.lock uv workspace root
 ```
@@ -450,7 +450,7 @@ docker compose down -v            # stop and delete all volumes (database, vecto
 Run the stack against the bundled fake model server instead:
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.stack-test.yml up -d --build
+docker compose -f compose.yml -f compose.stack-test.yml up -d --build
 ```
 
 The answers are canned, but booking, cards, streaming, ingestion and the dashboards all work.
@@ -583,21 +583,21 @@ Clone the repo, run `cp .env.example .env`, and set:
 ### Step 4. Start
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+docker compose -f compose.yml -f compose.prod.yml up -d --build
 ```
 
 Caddy is configured in [`Caddyfile`](Caddyfile). On its first start it gets the Let's Encrypt certificate for `DOMAIN`, and it renews it on its own. HTTP redirects to HTTPS, and responses carry HSTS.
 
 ### Step 5. First admin and data
 
-Run `create_admin.py` (and `seed.py` if you want demo data) as in the local steps. Add `-f docker-compose.yml -f docker-compose.prod.yml` to each `docker compose` command.
+Run `create_admin.py` (and `seed.py` if you want demo data) as in the local steps. Add `-f compose.yml -f compose.prod.yml` to each `docker compose` command.
 
 **Before sharing the link,** change or remove the seeded sample members.
 
 ### Operating it
 
 ```bash
-P="docker compose -f docker-compose.yml -f docker-compose.prod.yml"
+P="docker compose -f compose.yml -f compose.prod.yml"
 $P logs -f backend                                       # logs
 git pull && $P up -d --build                             # update; migrations run on start
 $P exec postgres pg_dump -U chatbot chatbot | gzip > backup-$(date +%F).sql.gz   # backup

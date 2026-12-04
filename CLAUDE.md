@@ -44,7 +44,7 @@ repo/
   testkit/                # fake OpenAI-compatible server, fake ports, Qdrant and embedding helpers for tests
   tests/                  # cross-cutting tests, rule_scope.yaml, rule_coverage_exemptions.md
   docs/deployment.md, docs/demo.md, docs/evals/   # operations guide, demo script, eval reports
-  Caddyfile, docker-compose.yml, docker-compose.prod.yml, docker-compose.stack-test.yml
+  Caddyfile, compose.yml, compose.prod.yml, compose.stack-test.yml
 ```
 
 Frontend, backend and `chatbot_ai` all start at version 0.1.0 (package.json, pyproject.toml). Docker builds use the repo root as the context so the backend image can include `packages/`. The AI package runs inside the backend container; there is no separate AI service.
