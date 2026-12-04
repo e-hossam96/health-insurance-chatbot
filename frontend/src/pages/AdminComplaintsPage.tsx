@@ -131,7 +131,7 @@ export function AdminComplaintsPage(): ReactNode {
                 <li key={c.id}>
                   <button
                     type="button"
-                    className={`w-full p-4 text-left hover:bg-surface ${selectedId === c.id ? 'bg-surface shadow-[inset_3px_0_0_var(--accent)]' : ''}`}
+                    className={`w-full p-4 text-left hover:bg-surface ${selectedId === c.id ? 'bg-accent-soft' : ''}`}
                     aria-current={selectedId === c.id ? 'true' : undefined}
                     onClick={() => select(c.id)}
                     data-testid="complaint-item"
@@ -141,7 +141,7 @@ export function AdminComplaintsPage(): ReactNode {
                       <StatusBadge status={c.status} />
                     </span>
                     <span className="mt-1 block text-sm text-muted">
-                      {formatUtcDay(c.created_at)} - {replyCountLabel(c.reply_count)}
+                      {formatUtcDay(c.created_at)} · {replyCountLabel(c.reply_count)}
                     </span>
                     <span className="mt-1 block truncate text-sm">{c.description}</span>
                   </button>

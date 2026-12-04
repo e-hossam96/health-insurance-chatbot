@@ -161,7 +161,23 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short"
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#FF7442",
+                "value": null
+              },
+              {
+                "color": "#5CC2B8",
+                "value": 1
+              }
+            ]
+          }
         },
         "overrides": []
       },

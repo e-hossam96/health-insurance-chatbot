@@ -13,6 +13,7 @@ import { useAuth } from '../api/AuthContext';
 import type { ApiError } from '../api/client';
 import { type StaticMessage, bookVisit, cancelVisit, fileComplaint } from '../api/visits';
 import { Header } from '../components/Header';
+import { TokenRow } from '../components/Logo';
 import { MenuIcon, SendIcon } from '../components/icons';
 import { VisitsDrawer } from '../components/VisitsDrawer';
 import { ChatCards, SHOW_OTHER_OPTIONS } from '../components/chat/ChatCards';
@@ -278,7 +279,10 @@ export function ChatPage(): ReactNode {
           <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-6">
             {showStarters && (
               <div data-testid="starter-cards">
-                <h1 className="mx-auto mt-[12vh] mb-6 max-w-lg text-xl font-bold" data-testid="chat-greeting">
+                <div className="mx-auto mt-[12vh] mb-4 max-w-lg">
+                  <TokenRow />
+                </div>
+                <h1 className="mx-auto mb-6 max-w-lg text-2xl font-semibold tracking-tight" data-testid="chat-greeting">
                   {memberName ? `Hi ${memberName}, how can I help today?` : 'How can I help today?'}
                 </h1>
                 <div className="mx-auto grid max-w-lg grid-cols-1 gap-3 sm:grid-cols-2">
@@ -287,7 +291,7 @@ export function ChatPage(): ReactNode {
                       type="button"
                       key={card.label}
                       onClick={() => void sendMessage(card.message)}
-                      className="card p-4 text-left text-sm font-medium transition-colors hover:border-accent hover:bg-surface"
+                      className="card p-4 text-left text-sm font-medium transition-colors hover:border-line-strong"
                       data-testid="starter-card"
                     >
                       {card.label}
@@ -303,8 +307,8 @@ export function ChatPage(): ReactNode {
                   <div
                     className={`max-w-xl px-4 py-2.5 ${
                       item.role === 'user'
-                        ? 'rounded-card rounded-br-md bg-accent text-on-accent'
-                        : 'rounded-card rounded-bl-md border border-line bg-card'
+                        ? 'rounded-card border border-line bg-surface'
+                        : 'rounded-card border border-line bg-card'
                     }`}
                     data-testid={`msg-${item.role}`}
                   >
@@ -329,7 +333,7 @@ export function ChatPage(): ReactNode {
 
             {isStreaming && (
               <div className="flex justify-start">
-                <div className="max-w-xl rounded-card rounded-bl-md border border-line bg-card px-4 py-2.5" data-testid="msg-streaming">
+                <div className="max-w-xl rounded-card border border-line bg-card px-4 py-2.5" data-testid="msg-streaming">
                   {streamingText === '' ? (
                     <span className="animate-pulse text-muted" data-testid="typing-indicator">…</span>
                   ) : (

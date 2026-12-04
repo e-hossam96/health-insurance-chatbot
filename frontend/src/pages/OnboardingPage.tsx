@@ -56,7 +56,7 @@ export function OnboardingPage(): ReactNode {
   return (
     <AuthLayout>
       <form onSubmit={handleSubmit} className="card w-full max-w-sm p-8">
-        <h1 className="mb-6 text-xl font-bold">Complete your profile</h1>
+        <h1 className="mb-6 text-2xl font-semibold tracking-tight">Complete your profile</h1>
         {error && <p className="alert error mb-4" role="alert">{error}</p>}
         <label className="field-label">Full name</label>
         <input

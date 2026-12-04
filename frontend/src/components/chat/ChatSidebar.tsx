@@ -39,7 +39,7 @@ export function ChatSidebar({
         <button
           type="button"
           onClick={onNewChat}
-          className="btn btn-sm m-3 py-2"
+          className="btn btn-secondary btn-sm m-3 py-2"
           data-testid="new-chat-btn"
         >
           <PlusIcon />
@@ -61,7 +61,7 @@ export function ChatSidebar({
               onClick={() => onSelect(s.id)}
               aria-current={s.id === activeSessionId ? 'true' : undefined}
               className={`w-full rounded-control px-3 py-2.5 text-left transition-colors ${
-                s.id === activeSessionId ? 'bg-surface shadow-[inset_3px_0_0_var(--accent)]' : 'hover:bg-surface'
+                s.id === activeSessionId ? 'bg-accent-soft' : 'hover:bg-surface'
               }`}
               data-testid="session-item"
             >

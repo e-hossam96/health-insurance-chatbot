@@ -7,6 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DASHBOARD_DIR = ROOT / "observability" / "grafana" / "dashboards"
 DATASOURCE = {"type": "prometheus", "uid": "prometheus"}
+# Brand chart order for Grafana's dark theme: signal, data, muted ink, strong line
+CHART_COLORS = ("#FF7442", "#5CC2B8", "#A2A39F", "#6B6E73")
+SIGNAL, DATA = CHART_COLORS[0], CHART_COLORS[1]
 
 
 @dataclass(frozen=True)
@@ -15,6 +18,7 @@ class Panel:
     exprs: tuple[tuple[str, str], ...]
     unit: str = "short"
     kind: str = "timeseries"
+    health_check: bool = False
 
 
 @dataclass(frozen=True)
@@ -38,7 +42,7 @@ DASHBOARDS = (
             Panel("5xx errors per second", (('sum by (route) (rate(http_requests_total{status=~"5.."}[5m]))', "{{route}}"),), "reqps"),
             Panel("p95 latency by route", ((p95("http_request_duration_seconds", "route"), "{{route}}"),), "s"),
             Panel("Rate-limit rejections", (("sum by (limit) (increase(rate_limit_rejections_total[1h]))", "{{limit}}"),)),
-            Panel("Postgres up", (("pg_up", "postgres"),), kind="stat"),
+            Panel("Postgres up", (("pg_up", "postgres"),), kind="stat", health_check=True),
         ),
     ),
     Dashboard(
@@ -68,7 +72,7 @@ DASHBOARDS = (
             Panel("Documents processing", (("kb_documents_processing", "processing"),), kind="stat"),
             Panel("Ingestion outcomes", (("sum by (outcome) (increase(kb_ingest_total[1h]))", "{{outcome}}"),)),
             Panel("Ingestion duration p95", ((p95("kb_ingest_duration_seconds"), "p95"),), "s"),
-            Panel("Qdrant up", (('up{job="qdrant"}', "qdrant"),), kind="stat"),
+            Panel("Qdrant up", (('up{job="qdrant"}', "qdrant"),), kind="stat", health_check=True),
         ),
     ),
     Dashboard(
@@ -86,6 +90,27 @@ DASHBOARDS = (
 )
 
 
+def fixed_color(color: str) -> dict[str, str]:
+    return {"mode": "fixed", "fixedColor": color}
+
+
+def field_config(panel: Panel) -> dict[str, object]:
+    defaults: dict[str, object] = {"unit": panel.unit}
+    overrides: list[dict[str, object]] = []
+    if panel.health_check:
+        defaults["color"] = {"mode": "thresholds"}
+        defaults["thresholds"] = {"mode": "absolute", "steps": [{"color": SIGNAL, "value": None}, {"color": DATA, "value": 1}]}
+    elif panel.kind == "stat":
+        defaults["color"] = fixed_color(DATA)
+    elif not any("{{" in legend for _, legend in panel.exprs):
+        defaults["color"] = fixed_color(SIGNAL)
+        overrides = [
+            {"matcher": {"id": "byFrameRefID", "options": chr(ord("A") + n)}, "properties": [{"id": "color", "value": fixed_color(color)}]}
+            for n, color in enumerate(CHART_COLORS[: len(panel.exprs)])
+        ]
+    return {"defaults": defaults, "overrides": overrides}
+
+
 def render(dashboard: Dashboard) -> dict[str, object]:
     panels: list[dict[str, object]] = []
     for index, panel in enumerate(dashboard.panels):
@@ -98,7 +123,7 @@ def render(dashboard: Dashboard) -> dict[str, object]:
                 "title": panel.title,
                 "datasource": DATASOURCE,
                 "gridPos": {"x": (index % per_row) * width, "y": (index // per_row) * 8, "w": width, "h": 8},
-                "fieldConfig": {"defaults": {"unit": panel.unit}, "overrides": []},
+                "fieldConfig": field_config(panel),
                 "options": {},
                 "targets": [
                     {"refId": chr(ord("A") + n), "datasource": DATASOURCE, "expr": expr, "legendFormat": legend}

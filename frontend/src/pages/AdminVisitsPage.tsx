@@ -113,7 +113,7 @@ export function AdminVisitsPage(): ReactNode {
                 <td>{v.clinic}</td>
                 <td>{v.specialty}</td>
                 <td>{v.doctor_name}</td>
-                <td className="whitespace-nowrap">{formatUtc(v.start_at)}</td>
+                <td className="whitespace-nowrap font-mono text-xs">{formatUtc(v.start_at)}</td>
                 <td>
                   <span className={`badge capitalize ${
                     v.status === 'scheduled' ? 'accent' :

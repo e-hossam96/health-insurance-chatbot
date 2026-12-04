@@ -129,7 +129,7 @@ export function AdminKbPage({ pollMs = 3000 }: { pollMs?: number }): ReactNode {
           }}
           onDragLeave={() => setDragging(false)}
           onDrop={onDrop}
-          className={`flex flex-col items-center gap-2 rounded-card border-2 border-dashed px-4 py-8 text-center text-sm transition-colors ${dragging ? 'border-accent bg-card' : 'border-line-strong bg-surface hover:border-accent'}`}
+          className={`flex flex-col items-center gap-2 rounded-card border-2 border-dashed px-4 py-8 text-center text-sm transition-colors ${dragging ? 'border-accent bg-accent-soft' : 'border-line-strong bg-card hover:border-fg'}`}
           data-testid="kb-dropzone"
         >
           <span className="inline-flex items-center gap-2 font-semibold">
@@ -235,7 +235,7 @@ function KbRow({ doc, expanded, onToggleError, onReindex, onDelete }: {
           )}
         </td>
         <td>{doc.uploaded_by}</td>
-        <td>{formatUtcDay(doc.created_at)}</td>
+        <td className="font-mono text-xs">{formatUtcDay(doc.created_at)}</td>
         <td>
           <div className="row-actions">
             {doc.status === 'ready' && (
