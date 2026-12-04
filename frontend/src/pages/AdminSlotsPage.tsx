@@ -235,7 +235,7 @@ export function AdminSlotsPage(): ReactNode {
                         <td key={h} className="text-center!">
                           <span className="badge success pr-1">
                             free
-                            <button type="button" className="grid h-4 w-4 place-items-center rounded-sm leading-none hover:bg-danger-soft hover:text-danger" onClick={() => void handleDeleteSlot(slot.id)} title="Remove" aria-label="Remove slot">×</button>
+                            <button type="button" className="grid h-4 w-4 place-items-center rounded-sm leading-none hover:bg-surface hover:text-fg" onClick={() => void handleDeleteSlot(slot.id)} title="Remove" aria-label="Remove slot">×</button>
                           </span>
                         </td>
                       );

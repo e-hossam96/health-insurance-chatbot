@@ -14,8 +14,10 @@ The contracts are in [`docs/spec/api.md`](../docs/spec/api.md) and the schema is
 
 ## How a chat turn works
 
+**Nothing is stored until the AI package sends `Done`, and card clicks write in their own transaction.**
+
 ```mermaid
-%%{init: {"themeVariables": {"actorBkg": "#FCFBF8", "actorBorder": "#8A8C90", "actorTextColor": "#15171A", "actorLineColor": "#8A8C90", "signalColor": "#8A8C90", "signalTextColor": "#8A8C90", "sequenceNumberColor": "#FFFFFF"}}}%%
+%%{init: {"themeVariables": {"fontFamily": "IBM Plex Sans, system-ui, sans-serif", "actorBkg": "#FCFBF8", "actorBorder": "#8A8C90", "actorTextColor": "#15171A", "actorLineColor": "#8A8C90", "signalColor": "#8A8C90", "signalTextColor": "#8A8C90", "sequenceNumberColor": "#FFFFFF", "noteBkgColor": "#EBE8E1", "noteTextColor": "#15171A", "noteBorderColor": "#8A8C90"}}}%%
 sequenceDiagram
     autonumber
     participant UI as frontend

@@ -13,24 +13,33 @@ The full design is in [`docs/spec/ai.md`](../../docs/spec/ai.md). For setup and 
 
 ## How a turn works
 
+**Every turn goes through one router call and exactly one agent, then comes back as plain events.**
+
 ```mermaid
+%%{init: {"flowchart": {"curve": "step"}, "themeVariables": {"fontFamily": "IBM Plex Sans, system-ui, sans-serif"}}}%%
 flowchart LR
-    request(["TurnRequest<br/>history, message, profile"])
-    router{{"router model<br/>picks one intent"}}
-    tools["scheduling / complaints<br/>tool loop over Ports"]
-    rag["knowledge<br/>rewrite, hybrid search, rerank, answer"]
-    plain["responder<br/>no tools"]
-    events(["events<br/>Intent, Token, Cards, Done"])
+    request["<b>TurnRequest</b><br/>history, message, profile"]
+    router{{"<b>router model</b><br/>picks one intent"}}
+    tools["<b>scheduling / complaints</b><br/>tool loop over Ports"]
+    rag["<b>knowledge</b><br/>rewrite, hybrid search, rerank, answer"]
+    plain["<b>responder</b><br/>no tools"]
+    events["<b>events</b><br/>Intent, Token, Cards, Done"]
 
-    request --> router
-    router --> tools --> events
-    router --> rag --> events
-    router --> plain --> events
+    request -- "01" --> router
+    router -- "02" --> tools
+    router -- "02" --> rag
+    router -- "02" --> plain
+    tools -. "03" .-> events
+    rag -. "03" .-> events
+    plain -. "03" .-> events
 
-    classDef box fill:#FCFBF8,stroke:#8A8C90,color:#15171A
-    classDef key fill:#B5380A,stroke:#B5380A,color:#FFFFFF
-    class request,events,tools,rag,plain box
-    class router key
+    classDef service fill:#FCFBF8,stroke:#8A8C90,stroke-width:1px,color:#15171A
+    classDef store fill:#EBE8E1,stroke:#8A8C90,stroke-width:1px,color:#15171A
+    classDef external fill:#F5F3EE,stroke:#8A8C90,stroke-width:1px,stroke-dasharray:4 3,color:#15171A
+    classDef focus fill:#FCFBF8,stroke:#B5380A,stroke-width:2px,color:#15171A
+    class tools,rag,plain service
+    class request,events external
+    class router focus
     linkStyle default stroke:#8A8C90,stroke-width:1.5px
 ```
 

@@ -80,25 +80,28 @@ Where to find more:
 
 ## Architecture
 
+**The backend is the only service that touches Postgres; its `chatbot_ai` package is the only one that calls Qdrant and the model APIs.**
+
 ```mermaid
+%%{init: {"flowchart": {"curve": "step"}, "themeVariables": {"fontFamily": "IBM Plex Sans, system-ui, sans-serif"}}}%%
 flowchart TB
-    browser(["Browser"])
+    browser["<b>Browser</b>"]
 
-    subgraph compose["Docker Compose"]
+    subgraph compose["DOCKER COMPOSE"]
         caddy["<b>caddy</b> (production only)<br/>HTTPS, certificates, HSTS"]
-        frontend["<b>frontend</b> (nginx, non-root)<br/>serves the React app<br/>proxies /api to the backend"]
+        frontend["<b>frontend</b><br/>nginx, non-root · React app<br/>proxies /api to the backend"]
 
-        subgraph backend["backend (FastAPI)"]
-            routes["auth, routes, SSE"]
-            ingestion["KB ingestion job"]
-            chatbot_ai["chatbot_ai package"]
+        subgraph backend["BACKEND · FASTAPI"]
+            routes["<b>routes</b><br/>auth, writes, SSE"]
+            ingestion["<b>KB ingestion job</b><br/>child process"]
+            chatbot_ai["<b>chatbot_ai</b><br/>router, agents, RAG"]
         end
 
         postgres[("<b>postgres</b><br/>users, catalog, slots,<br/>visits, complaints, chats")]
         qdrant[("<b>qdrant</b><br/>KB chunks<br/>dense + BM25")]
-        exporter["postgres-exporter"]
-        prometheus["prometheus"]
-        grafana["grafana"]
+        exporter["<b>postgres-exporter</b>"]
+        prometheus["<b>prometheus</b>"]
+        grafana["<b>grafana</b>"]
     end
 
     models["<b>model APIs</b><br/>chat, router, rewrite,<br/>embedding, judge"]
@@ -114,16 +117,18 @@ flowchart TB
     prometheus -.-> exporter
     grafana -.-> prometheus
 
-    classDef box fill:#FCFBF8,stroke:#8A8C90,color:#15171A
-    classDef key fill:#B5380A,stroke:#B5380A,color:#FFFFFF
-    classDef store fill:#D8ECE9,stroke:#0E5E5A,color:#15171A
+    classDef service fill:#FCFBF8,stroke:#8A8C90,stroke-width:1px,color:#15171A
+    classDef store fill:#EBE8E1,stroke:#8A8C90,stroke-width:1px,color:#15171A
+    classDef external fill:#F5F3EE,stroke:#8A8C90,stroke-width:1px,stroke-dasharray:4 3,color:#15171A
+    classDef focus fill:#FCFBF8,stroke:#B5380A,stroke-width:2px,color:#15171A
 
-    class browser,caddy,frontend,routes,ingestion,exporter,prometheus,grafana,models box
-    class chatbot_ai key
+    class caddy,frontend,routes,ingestion,exporter,prometheus,grafana service
     class postgres,qdrant store
+    class browser,models external
+    class chatbot_ai focus
 
-    style compose fill:transparent,stroke:#8A8C90,stroke-width:1px,stroke-dasharray:5 4,color:#8A8C90
-    style backend fill:transparent,stroke:#8A8C90,stroke-width:1.5px,color:#8A8C90
+    style compose fill:transparent,stroke:#8A8C90,stroke-width:1px,stroke-dasharray:4 3,color:#8A8C90
+    style backend fill:transparent,stroke:#8A8C90,stroke-width:1px,stroke-dasharray:4 3,color:#8A8C90
     linkStyle default stroke:#8A8C90,stroke-width:1.5px
 ```
 
